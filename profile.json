@@ -1,0 +1,21 @@
+{
+  "user": "Juzakito",
+  "display_name": "Juzaki",
+  "pronouns": "he/him",
+  "timezone": "America/Bogota",
+  "rows": [
+    ["Subject", "Juzaki Juzakito"],
+    ["Role", "Project Lead / Scrum Master"],
+    ["Focus", "Building B2B SaaS + AI"],
+    ["Education", "Software Engineering"],
+    ["Status", "Building + Learning + Shipping"],
+    ["ToolChain", "VS Code, Git, Figma"],
+    ["Core.Lang", "TypeScript, Python"],
+    ["Core.Frontend", "React, Next.js, Tailwind"],
+    ["Core.Backend", "Node.js, APIs"],
+    ["Core.Database", "Postgres, Supabase"],
+    ["Core.Infra", "Vercel, Docker"],
+    ["Grid.Portfolio", "juzaki-dev.vercel.app"],
+    ["Grid.LinkedIn", "linkedin.com/in/jmgonzalezz"]
+  ]
+}
