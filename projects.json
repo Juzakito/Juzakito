@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Kuota App",
+    "repo": "Juzakito/kuota-app",
+    "description": "Android app for B2B payments and collections",
+    "tags": [
+      "Kotlin",
+      "Firebase",
+      "Supabase"
+    ]
+  },
+  {
+    "name": "Portfolio OS",
+    "repo": "Juzakito/joseg-dev",
+    "description": "Interactive portfolio inspired by Windows Aero",
+    "tags": [
+      "Web",
+      "Frutiger Aero"
+    ]
+  }
+]
