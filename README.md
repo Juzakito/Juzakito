@@ -15,13 +15,13 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-is8o.vercel.app/api?username=Juzakito&show_icons=true&include_all_commits=true&hide_rank=true&card_width=500&hide_border=true&bg_color=0A101F&title_color=22D3EE&icon_color=A78BFA&text_color=94A3B8">
-  <img width="49%" alt="GitHub stats" src="https://github-readme-stats-is8o.vercel.app/api?username=Juzakito&show_icons=true&include_all_commits=true&hide_rank=true&card_width=500&hide_border=true&bg_color=FFFFFF&title_color=0891B2&icon_color=7C3AED&text_color=0F172A">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Juzakito/Juzakito/main/stats-dark.svg">
+  <img width="49%" alt="GitHub stats" src="https://raw.githubusercontent.com/Juzakito/Juzakito/main/stats-light.svg">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-is8o.vercel.app/api/top-langs/?username=Juzakito&layout=compact&langs_count=8&card_width=500&hide_border=true&bg_color=0A101F&title_color=22D3EE&icon_color=A78BFA&text_color=94A3B8">
-  <img width="49%" alt="Top languages" src="https://github-readme-stats-is8o.vercel.app/api/top-langs/?username=Juzakito&layout=compact&langs_count=8&card_width=500&hide_border=true&bg_color=FFFFFF&title_color=0891B2&icon_color=7C3AED&text_color=0F172A">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Juzakito/Juzakito/main/languages-dark.svg">
+  <img width="49%" alt="Top languages" src="https://raw.githubusercontent.com/Juzakito/Juzakito/main/languages-light.svg">
 </picture>
 
 <picture>

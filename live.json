@@ -7,7 +7,16 @@
     "TypeScript",
     "HTML"
   ],
+  "language_bytes": {
+    "HTML": 148321,
+    "Python": 10103,
+    "Kotlin": 2046199,
+    "TypeScript": 1118255,
+    "PLpgSQL": 4029,
+    "JavaScript": 3437,
+    "CSS": 3097
+  },
   "latest_repo": "joseg-dev",
-  "contributions": 165,
+  "contributions": 166,
   "updated": "2026-11-29"
 }
