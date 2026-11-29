@@ -36,7 +36,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add dark.svg light.svg projects-dark.svg projects-light.svg README.md
-          for f in avatar.png live.json projects-live.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in avatar.png live.json projects-live.json stats-dark.svg stats-light.svg languages-dark.svg languages-light.svg; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update profile panel"
           git pull --rebase
