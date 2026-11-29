@@ -13,13 +13,9 @@ def badge(label, link, logo, color):
 
 def main():
     cfg = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
-    user, host = cfg["user"], cfg["stats_host"]
+    user = cfg["user"]
     raw = f"https://raw.githubusercontent.com/{user}/{user}"
-    dark = "hide_border=true&bg_color=0A101F&title_color=22D3EE&icon_color=A78BFA&text_color=94A3B8"
-    light = "hide_border=true&bg_color=FFFFFF&title_color=0891B2&icon_color=7C3AED&text_color=0F172A"
     streak = f"https://streak-stats.demolab.com/?user={user}&hide_border=true&card_width=1180"
-    stats = f"{host}/api?username={user}&show_icons=true&include_all_commits=true&hide_rank=true&card_width=500"
-    top = f"{host}/api/top-langs/?username={user}&layout=compact&langs_count=8&card_width=500"
     badges = [badge("LinkedIn", cfg["linkedin"], "linkedin", "22D3EE"),
               badge("Portfolio", cfg["portfolio"], "vercel", "A78BFA"),
               badge("Kuota", cfg["product"], "android", "10B981")]
@@ -32,8 +28,8 @@ def main():
         '<div align="center">',
         picture(streak + "&background=0A101F&stroke=22D3EE&ring=A78BFA&fire=10B981&currStreakLabel=22D3EE&sideLabels=94A3B8&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B",
                 streak + "&background=FFFFFF&stroke=0891B2&ring=7C3AED&fire=059669&currStreakLabel=0891B2&sideLabels=475569&currStreakNum=0F172A&sideNums=0F172A&dates=64748B", "GitHub streak"),
-        picture(f"{stats}&{dark}", f"{stats}&{light}", "GitHub stats", "49%"),
-        picture(f"{top}&{dark}", f"{top}&{light}", "Top languages", "49%"),
+        picture(f"{raw}/main/stats-dark.svg", f"{raw}/main/stats-light.svg", "GitHub stats", "49%"),
+        picture(f"{raw}/main/languages-dark.svg", f"{raw}/main/languages-light.svg", "Top languages", "49%"),
         picture(f"{raw}/output/github-snake-dark.svg", f"{raw}/output/github-snake.svg", "Contribution snake"),
         picture(f"{raw}/main/projects-dark.svg", f"{raw}/main/projects-light.svg", "Projects"),
         "<br><br>", "&nbsp;&nbsp;\n".join(badges), "</div>"]

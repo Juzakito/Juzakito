@@ -218,7 +218,8 @@ def main():
     cfg = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
     for theme in THEMES:
         (ROOT / f"{theme}.svg").write_text(banner(theme, cfg), encoding="utf-8")
-    import projects_agent, readme_agent
+    import projects_agent, readme_agent, stats_agent
+    stats_agent.main(THEMES)
     projects_agent.main()
     readme_agent.main()
 

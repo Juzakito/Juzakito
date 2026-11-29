@@ -39,6 +39,7 @@ def collect(user):
         "followers": me["followers"],
         "stars": sum(r["stargazers_count"] for r in own),
         "languages": sorted(langs, key=langs.get, reverse=True)[:3],
+        "language_bytes": langs,
         "latest_repo": latest["name"] if latest else None,
         "contributions": contributions,
     }
