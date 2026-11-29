@@ -12,7 +12,7 @@ W, H = 230, 270                      # dot grid of the portrait
 CELL, OX, OY = 1.65, 46, 100         # placement inside the VISUAL.MAP frame
 LOOP, PARTICLES = 32, 900
 # loop timeline: portrait, </>, J, K, scannable QR (held about 9 s), back to portrait
-KEYS = [0, 6, 7.5, 9.5, 11, 13, 14.5, 16.5, 18, 29, 30.5, LOOP]
+KEYS = [0, 6, 7.5, 11.5, 13, 16.5, 18, 29, 30.5, LOOP]
 # QR code for https://www.linkedin.com/in/jmgonzalezz/ (precomputed, so the workflow needs no extra library)
 QR = [
     "11111110101101111110001111111",
@@ -93,11 +93,6 @@ def code_shape(d):                    # </>
     d.line([(135, 72), (95, 198)], fill=1, width=17)
     d.line([(155, 85), (200, 135), (155, 185)], fill=1, width=17)
 
-def k_shape(d):                       # K for Kuota
-    d.line([(72, 65), (72, 205)], fill=1, width=24)
-    d.line([(163, 68), (82, 140)], fill=1, width=24)
-    d.line([(103, 123), (168, 205)], fill=1, width=24)
-
 def j_shape(d):                       # J for Jose
     d.line([(100, 70), (175, 70)], fill=1, width=24)
     d.line([(145, 70), (145, 165)], fill=1, width=24)
@@ -133,20 +128,20 @@ def visual_map(theme, t):
         d = "".join(f"M{x} {y}h1v1h-1z" for x, y in order[i::24])
         groups.append(f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{.2 + i * .07:.2f}s" dur=".8s" fill="freeze"/><path d="{d}"/></g>')
     portrait = (f'<g><animate attributeName="opacity" dur="{LOOP}s" repeatCount="indefinite" keyTimes="{keytimes}" '
-                f'values="1;1;0;0;0;0;0;0;0;0;1;1"/>{"".join(groups)}</g>')
+                f'values="1;1;0;0;0;0;0;0;1;1"/>{"".join(groups)}</g>')
     # particles: sorted by position so each one travels a short, coherent path
     arrange = lambda pts: sorted(pts, key=lambda p: (p[0] // 14, p[1]))
     home = arrange(rnd.sample(dots, min(PARTICLES, len(dots))))
-    shapes = [arrange(shape_dots(f, rnd))[:len(home)] for f in (code_shape, j_shape, k_shape, qr_shape)]
+    shapes = [arrange(shape_dots(f, rnd))[:len(home)] for f in (code_shape, j_shape, qr_shape)]
     splines = ";".join([".45 0 .25 1"] * (len(KEYS) - 1))
     parts = []
-    for p0, a, b, c, e in zip(home, *shapes):
-        seq = [p0, p0, a, a, b, b, c, c, e, e, p0, p0]
+    for p0, a, b, e in zip(home, *shapes):
+        seq = [p0, p0, a, a, b, b, e, e, p0, p0]
         vals = ";".join(f"{x} {y}" for x, y in seq)
         parts.append(f'<path d="M0 0h1.7v1.7h-1.7z"><animateTransform attributeName="transform" type="translate" dur="{LOOP}s" '
                      f'repeatCount="indefinite" calcMode="spline" keySplines="{splines}" keyTimes="{keytimes}" values="{vals}"/></path>')
     swarm = (f'<g opacity="0"><animate attributeName="opacity" dur="{LOOP}s" repeatCount="indefinite" keyTimes="{keytimes}" '
-             f'values="0;0;1;1;1;1;1;1;1;1;0;0"/><g><animate attributeName="opacity" dur="{LOOP}s" repeatCount="indefinite" '
+             f'values="0;0;1;1;1;1;1;1;0;0"/><g><animate attributeName="opacity" dur="{LOOP}s" repeatCount="indefinite" '
              f'keyTimes="{";".join(f"{k / LOOP:.4f}" for k in (0, 18.3, 19.2, 28.4, 29, LOOP))}" values="1;1;0;0;1;1"/>{"".join(parts)}</g></g>')
     return f'<g transform="translate({OX} {OY}) scale({CELL})" fill="{t["dot"]}">{portrait}{swarm}{qr_card(t)}</g>'
 
