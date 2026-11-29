@@ -10,9 +10,43 @@ THEMES = {
 }
 W, H = 230, 270                      # dot grid of the portrait
 CELL, OX, OY = 1.65, 46, 100         # placement inside the VISUAL.MAP frame
-LOOP, PARTICLES = 24, 900
-# loop timeline: portrait, scatter into 3 shapes, back to portrait
-KEYS = [0, 7, 8.5, 11, 12.5, 15, 16.5, 19, 20.5, LOOP]
+LOOP, PARTICLES = 32, 900
+# loop timeline: portrait, </>, J, K, scannable QR (held about 9 s), back to portrait
+KEYS = [0, 6, 7.5, 9.5, 11, 13, 14.5, 16.5, 18, 29, 30.5, LOOP]
+# QR code for https://www.linkedin.com/in/jmgonzalezz/ (precomputed, so the workflow needs no extra library)
+QR = [
+    "11111110101101111110001111111",
+    "10000010011011000101001000001",
+    "10111010011100110111001011101",
+    "10111010101001101010001011101",
+    "10111010111000011110001011101",
+    "10000010101100101001101000001",
+    "11111110101010101010101111111",
+    "00000000101100011111100000000",
+    "10001011101010000110111111001",
+    "10011001111100011110101111111",
+    "00101010101111011010000110001",
+    "00011001010100001111111011011",
+    "10011111010100111100110000010",
+    "00100000101100111110001011111",
+    "00000110100001111100110011101",
+    "11100001101000100110001000011",
+    "01100111011111110100110100010",
+    "10001000000010111110001111011",
+    "00011011100101110010000010101",
+    "00000101011111000100110000011",
+    "11000011111001010111111111001",
+    "00000000101011111111100010001",
+    "11111110110010010011101011101",
+    "10000010010000100111100010011",
+    "10111010111011100101111111001",
+    "10111010001101011110110100001",
+    "10111010011111110001010001111",
+    "10000010010101010100110011011",
+    "11111110110110010100111110010",
+]
+QR_MODULE = 6                        # grid units per QR module
+QR_X, QR_Y = (W - len(QR) * QR_MODULE) // 2, (H - len(QR) * QR_MODULE) // 2
 
 def load_avatar():
     src = ROOT / "avatar.png"
@@ -64,12 +98,28 @@ def k_shape(d):                       # K for Kuota
     d.line([(163, 68), (82, 140)], fill=1, width=24)
     d.line([(103, 123), (168, 205)], fill=1, width=24)
 
-def qr_shape(d):                      # QR-style payment code
-    for ox, oy in ((50, 70), (130, 70), (50, 150)):
-        d.rectangle([ox, oy, ox + 50, oy + 50], outline=1, width=9)
-        d.rectangle([ox + 18, oy + 18, ox + 32, oy + 32], fill=1)
-    for x, y in ((130, 150), (158, 150), (144, 164), (130, 184), (166, 176), (158, 190), (112, 92), (112, 132), (90, 132), (150, 132)):
-        d.rectangle([x, y, x + 12, y + 12], fill=1)
+def j_shape(d):                       # J for Jose
+    d.line([(100, 70), (175, 70)], fill=1, width=24)
+    d.line([(145, 70), (145, 165)], fill=1, width=24)
+    d.arc([64, 117, 157, 210], 0, 180, fill=1, width=24)
+
+def qr_shape(d):                      # same layout as the real QR, so particles land on it
+    for r, line in enumerate(QR):
+        for c, bit in enumerate(line):
+            if bit == "1":
+                x, y = QR_X + c * QR_MODULE, QR_Y + r * QR_MODULE
+                d.rectangle([x, y, x + QR_MODULE - 1, y + QR_MODULE - 1], fill=1)
+
+def qr_card(t):
+    """Crisp, high-contrast QR with a 4-module quiet zone; dots alone cannot be scanned."""
+    pad, side = 4 * QR_MODULE, len(QR) * QR_MODULE
+    path = "".join(f"M{QR_X + c * QR_MODULE} {QR_Y + r * QR_MODULE}h{QR_MODULE}v{QR_MODULE}h-{QR_MODULE}z"
+                   for r, line in enumerate(QR) for c, bit in enumerate(line) if bit == "1")
+    times = ";".join(f"{k / LOOP:.4f}" for k in (0, 18.3, 19.2, 28.4, 29, LOOP))
+    return (f'<g opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" dur="{LOOP}s" repeatCount="indefinite" keyTimes="{times}" values="0;0;1;1;0;0"/>'
+            f'<rect x="{QR_X - pad}" y="{QR_Y - pad}" width="{side + 2 * pad}" height="{side + 2 * pad}" rx="6" fill="#FFFFFF"/>'
+            f'<path d="{path}" fill="#0A101F"/>'
+            f'<text x="{W / 2}" y="{QR_Y + side + pad + 16}" text-anchor="middle" font-size="9" fill="{t["cyan"]}">SCAN → LinkedIn</text></g>')
 
 def visual_map(theme, t):
     rnd = random.Random(7)            # fixed seed: same input gives the same file
@@ -83,21 +133,22 @@ def visual_map(theme, t):
         d = "".join(f"M{x} {y}h1v1h-1z" for x, y in order[i::24])
         groups.append(f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{.2 + i * .07:.2f}s" dur=".8s" fill="freeze"/><path d="{d}"/></g>')
     portrait = (f'<g><animate attributeName="opacity" dur="{LOOP}s" repeatCount="indefinite" keyTimes="{keytimes}" '
-                f'values="1;1;0;0;0;0;0;0;1;1"/>{"".join(groups)}</g>')
+                f'values="1;1;0;0;0;0;0;0;0;0;1;1"/>{"".join(groups)}</g>')
     # particles: sorted by position so each one travels a short, coherent path
     arrange = lambda pts: sorted(pts, key=lambda p: (p[0] // 14, p[1]))
     home = arrange(rnd.sample(dots, min(PARTICLES, len(dots))))
-    shapes = [arrange(shape_dots(f, rnd))[:len(home)] for f in (code_shape, k_shape, qr_shape)]
+    shapes = [arrange(shape_dots(f, rnd))[:len(home)] for f in (code_shape, j_shape, k_shape, qr_shape)]
     splines = ";".join([".45 0 .25 1"] * (len(KEYS) - 1))
     parts = []
-    for p0, a, b, c in zip(home, *shapes):
-        seq = [p0, p0, a, a, b, b, c, c, p0, p0]
+    for p0, a, b, c, e in zip(home, *shapes):
+        seq = [p0, p0, a, a, b, b, c, c, e, e, p0, p0]
         vals = ";".join(f"{x} {y}" for x, y in seq)
         parts.append(f'<path d="M0 0h1.7v1.7h-1.7z"><animateTransform attributeName="transform" type="translate" dur="{LOOP}s" '
                      f'repeatCount="indefinite" calcMode="spline" keySplines="{splines}" keyTimes="{keytimes}" values="{vals}"/></path>')
     swarm = (f'<g opacity="0"><animate attributeName="opacity" dur="{LOOP}s" repeatCount="indefinite" keyTimes="{keytimes}" '
-             f'values="0;0;1;1;1;1;1;1;0;0"/>{"".join(parts)}</g>')
-    return f'<g transform="translate({OX} {OY}) scale({CELL})" fill="{t["dot"]}">{portrait}{swarm}</g>'
+             f'values="0;0;1;1;1;1;1;1;1;1;0;0"/><g><animate attributeName="opacity" dur="{LOOP}s" repeatCount="indefinite" '
+             f'keyTimes="{";".join(f"{k / LOOP:.4f}" for k in (0, 18.3, 19.2, 28.4, 29, LOOP))}" values="1;1;0;0;1;1"/>{"".join(parts)}</g></g>')
+    return f'<g transform="translate({OX} {OY}) scale({CELL})" fill="{t["dot"]}">{portrait}{swarm}{qr_card(t)}</g>'
 
 def row(label, value, y, t, delay):
     lw, vw = len(label) * 8.1, len(value) * 8.1   # textLength keeps widths equal on every OS
