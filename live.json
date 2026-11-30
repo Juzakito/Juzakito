@@ -9,7 +9,7 @@
   ],
   "language_bytes": {
     "HTML": 148321,
-    "Python": 10103,
+    "Python": 28630,
     "Kotlin": 2046199,
     "TypeScript": 1118255,
     "PLpgSQL": 4029,
@@ -17,9 +17,9 @@
     "CSS": 3097
   },
   "latest_repo": "joseg-dev",
-  "contributions": 172,
-  "commits": 199,
-  "prs": 3,
+  "contributions": 177,
+  "commits": 204,
+  "prs": 4,
   "issues": 1,
   "contributed_to": 2,
   "updated": "2026-11-29"
