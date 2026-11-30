@@ -28,5 +28,4 @@ El flujo **Update profile panel** está programado cada 6 horas. También se pue
 
 ## Ten en cuenta
 
-- El código QR está precalculado en `render_agent.py`. Si cambia el enlace de LinkedIn, hay que generarlo de nuevo.
 - Para agregar un proyecto, añade su entrada en `projects.json`. Si usas un logo, sube la imagen a la raíz del repositorio.
