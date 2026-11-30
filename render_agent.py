@@ -11,7 +11,7 @@ THEMES = {
 W, H = 230, 270                      # dot grid of the portrait
 CELL, OX, OY = 1.65, 46, 100         # placement inside the VISUAL.MAP frame
 LOOP, PARTICLES = 32, 900
-# loop timeline: portrait, </>, J, K, scannable QR (held about 9 s), back to portrait
+# loop timeline: portrait, </>, J, scannable QR (held about 9 s), back to portrait
 KEYS = [0, 6, 7.5, 11.5, 13, 16.5, 18, 29, 30.5, LOOP]
 # QR code for https://www.linkedin.com/in/jmgonzalezz/ (precomputed, so the workflow needs no extra library)
 QR = [
