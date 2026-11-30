@@ -1,5 +1,5 @@
 """Projects agent: builds the projects panel from projects.json plus live GitHub data."""
-import datetime, json, math, pathlib, textwrap
+import base64, datetime, json, math, pathlib, textwrap
 from xml.sax.saxutils import escape
 import data_agent
 
@@ -24,14 +24,22 @@ def fetch(projects):
         path.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return cache
 
+def logo(p, t):
+    """Project image embedded in the SVG; falls back to the first letter."""
+    path = ROOT / p.get("logo", "")
+    if p.get("logo") and path.is_file():
+        data = base64.b64encode(path.read_bytes()).decode()
+        return f'<image x="14" y="46" width="42" height="42" href="data:image/png;base64,{data}"/>'
+    return (f'<rect x="16" y="48" width="38" height="38" rx="9" fill="{t["pill"]}"/>'
+            f'<text x="35" y="73" text-anchor="middle" font-size="18" font-weight="700" fill="{t["pilltext"]}">{escape(p["name"][0].upper())}</text>')
+
 def card(p, d, i, x, y, t):
     s = [f'<g transform="translate({x} {y})"><a href="https://github.com/{p["repo"]}">',
          f'<rect width="{CARD_W}" height="{CARD_H}" rx="10" fill="{t["panel"]}" stroke="{t["cyan"]}" stroke-opacity=".35"/>',
          f'<path d="M0 30H{CARD_W}" stroke="{t["dim"]}" opacity=".25"/>',
          f'<text x="18" y="19" font-size="10.5" fill="{t["muted"]}">• {escape(p["repo"])}</text>',
          f'<circle cx="{CARD_W - 16}" cy="15" r="3.5" fill="{t["live"]}"><animate attributeName="opacity" values="1;.2;1" dur="2s" begin="{i * .3}s" repeatCount="indefinite"/></circle>',
-         f'<rect x="16" y="48" width="38" height="38" rx="9" fill="{t["pill"]}"/>',
-         f'<text x="35" y="73" text-anchor="middle" font-size="18" font-weight="700" fill="{t["pilltext"]}">{escape(p["name"][0].upper())}</text>',
+         logo(p, t),
          f'<text x="68" y="63" font-size="16" font-weight="700" fill="{t["text"]}">{escape(p["name"])}<tspan fill="{t["cyan"]}">_</tspan></text>']
     for n, line in enumerate(textwrap.wrap(p["description"], 42)[:2]):
         s.append(f'<text x="68" y="{83 + n * 15}" font-size="11" fill="{t["muted"]}">{escape(line)}</text>')

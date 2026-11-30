@@ -29,11 +29,18 @@ def collect(user):
             langs[name] = langs.get(name, 0) + size
     projects = [r for r in own if r["name"].lower() != user.lower()]
     latest = max(projects, key=lambda r: r["pushed_at"] or "", default=None)
-    contributions = None
+    contributions = prs = issues = contributed_to = commits = None
     if TOKEN:
-        q = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions}}}}"
+        q = ("query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{totalContributions}}"
+             " pullRequests{totalCount} issues{totalCount}"
+             " repositoriesContributedTo(contributionTypes:[COMMIT,ISSUE,PULL_REQUEST]){totalCount}}}")
         res = api("https://api.github.com/graphql", {"query": q, "variables": {"u": user}})
-        contributions = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+        node = res["data"]["user"]
+        contributions = node["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+        prs = node["pullRequests"]["totalCount"]
+        issues = node["issues"]["totalCount"]
+        contributed_to = node["repositoriesContributedTo"]["totalCount"]
+        commits = api(f"https://api.github.com/search/commits?q=author:{user}&per_page=1")["total_count"]
     return {
         "repos": me["public_repos"],
         "followers": me["followers"],
@@ -42,6 +49,10 @@ def collect(user):
         "language_bytes": langs,
         "latest_repo": latest["name"] if latest else None,
         "contributions": contributions,
+        "commits": commits,
+        "prs": prs,
+        "issues": issues,
+        "contributed_to": contributed_to,
     }
 
 def main():

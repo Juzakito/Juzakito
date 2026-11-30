@@ -2,6 +2,7 @@
   {
     "name": "Kuota App",
     "repo": "Juzakito/kuota-app",
+    "logo": "logo-kuota.png",
     "description": "Android app for B2B payments and collections",
     "tags": [
       "Kotlin",
@@ -12,6 +13,7 @@
   {
     "name": "Portfolio OS",
     "repo": "Juzakito/joseg-dev",
+    "logo": "logo-portfolio.png",
     "description": "Interactive portfolio inspired by Windows Aero",
     "tags": [
       "Web",

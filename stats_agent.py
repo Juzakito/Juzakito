@@ -13,11 +13,12 @@ def frame(title, t, body):
             f'<path d="M24 50H{W - 24}" stroke="{t["dim"]}" opacity=".35"/>{body}</svg>\n')
 
 def stats_card(live, t):
-    rows = [("Contributions (last year)", live.get("contributions")), ("Public repositories", live.get("repos")),
-            ("Stars earned", live.get("stars")), ("Followers", live.get("followers"))]
+    rows = [("Stars earned", live.get("stars")), ("Commits", live.get("commits")),
+            ("Pull requests", live.get("prs")), ("Issues", live.get("issues")),
+            ("Repos contributed to", live.get("contributed_to"))]
     body = []
     for i, (label, value) in enumerate(rows):
-        y = 84 + i * 32
+        y = 80 + i * 29
         body.append(f'<circle cx="29" cy="{y - 5}" r="4" fill="{t["dot"]}"/>'
                     f'<text x="46" y="{y}" font-size="15" fill="{t["muted"]}">{label}</text>'
                     f'<text x="{W - 24}" y="{y}" text-anchor="end" font-size="17" font-weight="700" fill="{t["text"]}">'
