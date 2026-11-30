@@ -38,6 +38,7 @@
 
 <a href="https://www.linkedin.com/in/jmgonzalezz/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A101F?style=for-the-badge&logo=linkedin&logoColor=22D3EE&labelColor=0A101F"></a>&nbsp;&nbsp;
 <a href="https://juzaki-dev.vercel.app/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-0A101F?style=for-the-badge&logo=vercel&logoColor=A78BFA&labelColor=0A101F"></a>&nbsp;&nbsp;
-<a href="https://kuota.pro/"><img alt="Kuota" src="https://img.shields.io/badge/Kuota-0A101F?style=for-the-badge&logo=android&logoColor=10B981&labelColor=0A101F"></a>
+<a href="https://kuota.pro/"><img alt="Kuota" src="https://img.shields.io/badge/Kuota-0A101F?style=for-the-badge&logo=android&logoColor=10B981&labelColor=0A101F"></a>&nbsp;&nbsp;
+<a href="mailto:jmgonzalez.contact@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-0A101F?style=for-the-badge&logo=gmail&logoColor=10B981&labelColor=0A101F"></a>
 
 </div>
