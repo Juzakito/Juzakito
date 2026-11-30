@@ -3,7 +3,7 @@
   "display_name": "José González",
   "timezone": "America/Bogota",
   "linkedin": "https://www.linkedin.com/in/jmgonzalezz/",
-  "portfolio": "https://juzaki-dev.vercel.app/",
+  "portfolio": "https://juzaki.is-a.dev/",
   "product": "https://kuota.pro/",
   "sections": [
     [["Subject", "José González"],
@@ -18,7 +18,7 @@
      ["Core.Database", "Postgres, Supabase, Firebase"],
      ["Core.Infra", "Vercel, Docker"]],
     [["Grid.Product", "kuota.pro"],
-     ["Grid.Portfolio", "juzaki-dev.vercel.app"],
+     ["Grid.Portfolio", "juzaki.is-a.dev"],
      ["Grid.LinkedIn", "jmgonzalezz"],
      ["Grid.GitHub", "@Juzakito"]]
   ]
