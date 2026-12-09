@@ -8,7 +8,7 @@
     "JavaScript"
   ],
   "language_bytes": {
-    "HTML": 328567,
+    "HTML": 364206,
     "Python": 25739,
     "TypeScript": 3489475,
     "JavaScript": 279555,
@@ -20,11 +20,11 @@
     "Java": 1176,
     "Dockerfile": 817
   },
-  "latest_repo": "kuota-app",
-  "contributions": 179,
-  "commits": 209,
-  "prs": 4,
+  "latest_repo": "joseg-dev",
+  "contributions": 185,
+  "commits": 213,
+  "prs": 6,
   "issues": 1,
   "contributed_to": 2,
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
 }
