@@ -4,27 +4,28 @@
   "stars": 0,
   "languages": [
     "TypeScript",
-    "HTML",
-    "JavaScript"
+    "JavaScript",
+    "HTML"
   ],
   "language_bytes": {
-    "HTML": 364206,
-    "Python": 25739,
-    "TypeScript": 3489475,
-    "JavaScript": 279555,
+    "HTML": 433109,
+    "Python": 331453,
+    "TypeScript": 3519580,
+    "JavaScript": 1367910,
+    "PLpgSQL": 179243,
     "Kotlin": 150439,
-    "PLpgSQL": 78086,
-    "CSS": 78016,
+    "CSS": 118235,
+    "Shell": 69575,
     "Swift": 31040,
-    "Shell": 3699,
+    "Dockerfile": 1707,
     "Java": 1176,
-    "Dockerfile": 817
+    "PowerShell": 1097
   },
-  "latest_repo": "joseg-dev",
+  "latest_repo": "kuota-app",
   "contributions": 185,
-  "commits": 213,
+  "commits": 215,
   "prs": 6,
   "issues": 1,
   "contributed_to": 2,
-  "updated": "2026-12-09"
+  "updated": "2026-12-10"
 }
