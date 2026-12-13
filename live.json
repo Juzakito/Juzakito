@@ -8,13 +8,13 @@
     "HTML"
   ],
   "language_bytes": {
-    "HTML": 433109,
+    "HTML": 433127,
     "Python": 331453,
-    "TypeScript": 3605379,
-    "JavaScript": 1367910,
+    "TypeScript": 3781149,
+    "JavaScript": 1377764,
     "PLpgSQL": 179243,
-    "Kotlin": 150439,
-    "CSS": 118235,
+    "Kotlin": 150712,
+    "CSS": 131488,
     "Shell": 69575,
     "Swift": 31040,
     "Dockerfile": 1707,
@@ -23,9 +23,9 @@
   },
   "latest_repo": "kuota-app",
   "contributions": 185,
-  "commits": 215,
+  "commits": 217,
   "prs": 6,
   "issues": 1,
   "contributed_to": 2,
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }

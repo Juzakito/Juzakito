@@ -8,20 +8,20 @@
   },
   "Juzakito/kuota-app": {
     "languages": {
-      "CSS": 118235,
+      "CSS": 131488,
       "Dockerfile": 1707,
-      "HTML": 254672,
+      "HTML": 254690,
       "Java": 1176,
-      "JavaScript": 1367910,
-      "Kotlin": 150439,
+      "JavaScript": 1377764,
+      "Kotlin": 150712,
       "PLpgSQL": 179243,
       "PowerShell": 1097,
       "Python": 305714,
       "Shell": 69575,
       "Swift": 31040,
-      "TypeScript": 3605379
+      "TypeScript": 3781149
     },
-    "pushed_at": "2026-12-13T03:48:19Z",
+    "pushed_at": "2026-12-13T20:50:30Z",
     "stars": 0
   }
 }
