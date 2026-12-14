@@ -8,7 +8,7 @@
   },
   "Juzakito/kuota-app": {
     "languages": {
-      "CSS": 131488,
+      "CSS": 133552,
       "Dockerfile": 1707,
       "HTML": 254690,
       "Java": 1176,
@@ -19,9 +19,9 @@
       "Python": 305714,
       "Shell": 69575,
       "Swift": 31040,
-      "TypeScript": 3781149
+      "TypeScript": 3664897
     },
-    "pushed_at": "2026-12-13T20:50:30Z",
+    "pushed_at": "2026-12-14T04:33:35Z",
     "stars": 0
   }
 }

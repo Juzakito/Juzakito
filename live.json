@@ -10,11 +10,11 @@
   "language_bytes": {
     "HTML": 433127,
     "Python": 331453,
-    "TypeScript": 3781149,
+    "TypeScript": 3664897,
     "JavaScript": 1377764,
     "PLpgSQL": 179243,
     "Kotlin": 150712,
-    "CSS": 131488,
+    "CSS": 133552,
     "Shell": 69575,
     "Swift": 31040,
     "Dockerfile": 1707,
@@ -27,5 +27,5 @@
   "prs": 6,
   "issues": 1,
   "contributed_to": 2,
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }
