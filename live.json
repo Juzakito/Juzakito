@@ -5,25 +5,26 @@
   "languages": [
     "TypeScript",
     "JavaScript",
-    "HTML"
+    "Python"
   ],
   "language_bytes": {
-    "HTML": 433127,
-    "Python": 331453,
-    "TypeScript": 4107326,
-    "JavaScript": 1378280,
+    "HTML": 441244,
+    "Python": 631375,
+    "TypeScript": 4213579,
+    "JavaScript": 1431099,
     "PLpgSQL": 180560,
-    "Kotlin": 150712,
-    "CSS": 134186,
-    "Shell": 69575,
+    "CSS": 151206,
+    "Kotlin": 150971,
+    "Shell": 119087,
     "Swift": 31040,
+    "PowerShell": 5058,
     "Dockerfile": 1707,
     "Java": 1176,
-    "PowerShell": 1097
+    "Batchfile": 39
   },
   "latest_repo": "kuota-app",
   "contributions": 185,
-  "commits": 221,
+  "commits": 223,
   "prs": 6,
   "issues": 1,
   "contributed_to": 2,
