@@ -8,13 +8,13 @@
     "Python"
   ],
   "language_bytes": {
-    "HTML": 441580,
-    "Python": 632195,
-    "TypeScript": 4329073,
-    "JavaScript": 1445217,
-    "PLpgSQL": 182819,
+    "HTML": 458182,
+    "Python": 632181,
+    "TypeScript": 4374798,
+    "JavaScript": 1507823,
+    "PLpgSQL": 186395,
     "Kotlin": 153369,
-    "CSS": 151314,
+    "CSS": 152950,
     "Shell": 119087,
     "Swift": 35086,
     "PowerShell": 5058,
@@ -23,10 +23,10 @@
     "Batchfile": 39
   },
   "latest_repo": "kuota-app",
-  "contributions": 262,
-  "commits": 286,
-  "prs": 18,
+  "contributions": 268,
+  "commits": 289,
+  "prs": 21,
   "issues": 1,
   "contributed_to": 3,
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
 }
