@@ -1,5 +1,5 @@
 {
-  "repos": 7,
+  "repos": 6,
   "followers": 0,
   "stars": 0,
   "languages": [
@@ -23,9 +23,9 @@
     "Java": 1176,
     "Batchfile": 39
   },
-  "latest_repo": "kuota-app",
-  "contributions": 275,
-  "commits": 294,
+  "latest_repo": "joseg-dev",
+  "contributions": 278,
+  "commits": 296,
   "prs": 25,
   "issues": 1,
   "contributed_to": 3,
