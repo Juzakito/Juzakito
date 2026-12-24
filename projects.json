@@ -1,12 +1,12 @@
 [
   {
-    "name": "Kuota App",
+    "name": "Kuota",
     "repo": "Juzakito/kuota-app",
     "logo": "logo-kuota.png",
-    "description": "Android app for B2B payments and collections",
+    "description": "POS Android, Kuota Studio & Agentic Commerce (Yape/Plin, 360 Pay)",
     "tags": [
-      "Kotlin",
-      "Firebase",
+      "TypeScript",
+      "Android",
       "Supabase"
     ]
   },
@@ -14,10 +14,129 @@
     "name": "Portfolio OS",
     "repo": "Juzakito/joseg-dev",
     "logo": "logo-portfolio.png",
-    "description": "Interactive portfolio inspired by Windows Aero",
+    "description": "Windows Vista / Frutiger Aero interactive desktop web OS",
     "tags": [
-      "Web",
-      "Frutiger Aero"
+      "HTML/CSS/JS",
+      "Vista OS",
+      "Zero Deps"
     ]
+  },
+  {
+    "name": "VigiaCall",
+    "repo": "Juzakito/vigiacall",
+    "private": true,
+    "header": "private · android + rust",
+    "url": "https://juzaki.is-a.dev/",
+    "description": "Android Caller ID, spam blocker & SMS anti-phishing with Rust engine",
+    "tags": [
+      "Kotlin",
+      "Rust",
+      "Cloudflare"
+    ],
+    "status": "v3.0 · Private · 2026-12",
+    "languages": {
+      "Kotlin": 831270,
+      "Rust": 173819,
+      "JavaScript": 23183,
+      "PLpgSQL": 17119
+    }
+  },
+  {
+    "name": "RustChrome",
+    "repo": "Juzakito/RustChrome",
+    "private": true,
+    "header": "private · rust desktop",
+    "url": "https://juzaki.is-a.dev/",
+    "description": "Fast, private, Chrome-familiar desktop browser built in Rust",
+    "tags": [
+      "Rust",
+      "WebView2",
+      "WebKitGTK"
+    ],
+    "status": "Private · Active 2026-12",
+    "languages": {
+      "Rust": 502553,
+      "HTML": 106857,
+      "Shell": 5229,
+      "Python": 4453
+    }
+  },
+  {
+    "name": "MakroLab DE",
+    "repo": "Juzakito/laboratorio-macro-alemania",
+    "private": true,
+    "header": "macro-alemania.vercel.app",
+    "url": "https://macro-alemania.vercel.app/#t=islm",
+    "description": "German macro simulator (IS-LM, OA-DA, Okun, Monte Carlo & ML)",
+    "tags": [
+      "JS",
+      "Python ML",
+      "Vercel"
+    ],
+    "status": "Live · Eurostat / BCE / FRED",
+    "languages": {
+      "JavaScript": 210911,
+      "HTML": 99640,
+      "Python": 48142
+    }
+  },
+  {
+    "name": "Free Mind",
+    "repo": "Juzakito/mente-libre",
+    "private": true,
+    "header": "freemind-app.vercel.app",
+    "url": "https://freemind-app.vercel.app/app/jardin",
+    "description": "Anonymous university mental health sanctuary with gamified garden",
+    "tags": [
+      "React 19",
+      "Vite",
+      "Vercel"
+    ],
+    "status": "Live · SaaS B2B · I-CARE",
+    "languages": {
+      "JavaScript": 1058942,
+      "CSS": 89864,
+      "PLpgSQL": 59703
+    }
+  },
+  {
+    "name": "INVENTA.AI",
+    "repo": "Juzakito/inventa-ai",
+    "private": true,
+    "header": "inventa-ai-nine.vercel.app",
+    "url": "https://inventa-ai-nine.vercel.app",
+    "description": "B2B AI procurement brain for demand forecasting & inventory",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Prisma"
+    ],
+    "status": "Live · B2B AI SaaS",
+    "languages": {
+      "TypeScript": 3182254,
+      "Kotlin": 291682,
+      "CSS": 160584,
+      "Python": 96187
+    }
+  },
+  {
+    "name": "God's Eye View",
+    "repo": "Juzakito/gods-eye-view",
+    "private": true,
+    "header": "private · 3d globe + ai",
+    "url": "https://juzaki.is-a.dev/",
+    "description": "3D globe with live flights, ships, satellites, quakes & voice AI",
+    "tags": [
+      "3D Globe",
+      "OSINT",
+      "Voice AI"
+    ],
+    "status": "Private · Realtime 3D",
+    "languages": {
+      "JavaScript": 8547163,
+      "CSS": 256232,
+      "HTML": 66690,
+      "Shell": 32919
+    }
   }
 ]

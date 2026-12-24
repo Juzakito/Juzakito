@@ -29,3 +29,4 @@ El flujo **Update profile panel** está programado cada 6 horas. También se pue
 ## Ten en cuenta
 
 - Para agregar un proyecto, añade su entrada en `projects.json`. Si usas un logo, sube la imagen a la raíz del repositorio.
+- Para proyectos privados o con demo en vivo, puedes añadir los campos opcionales `private: true`, `url`, `header`, `status` y `languages` en `projects.json`.

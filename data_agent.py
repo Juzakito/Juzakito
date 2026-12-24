@@ -22,12 +22,12 @@ def collect(user):
         if len(batch) < 100:
             break
         page += 1
-    own = [r for r in repos if not r["fork"] and not r["private"]]
+    own = [r for r in repos if not r["fork"] and not r["private"] and not r.get("archived")]
     langs = {}
     for r in own:
         for name, size in api(r["languages_url"]).items():
             langs[name] = langs.get(name, 0) + size
-    projects = [r for r in own if r["name"].lower() != user.lower()]
+    projects = [r for r in own if r["name"].lower() != user.lower() and not r["name"].lower().endswith(".github.io")]
     latest = max(projects, key=lambda r: r["pushed_at"] or "", default=None)
     contributions = prs = issues = contributed_to = commits = None
     if TOKEN:

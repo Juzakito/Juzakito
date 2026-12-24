@@ -11,6 +11,8 @@ def fetch(projects):
     path = ROOT / "projects-live.json"
     cache = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     for p in projects:
+        if p.get("private") or not p.get("repo"):
+            continue
         try:
             url = f'https://api.github.com/repos/{p["repo"]}'
             info = data_agent.api(url)
@@ -34,10 +36,12 @@ def logo(p, t):
             f'<text x="35" y="73" text-anchor="middle" font-size="18" font-weight="700" fill="{t["pilltext"]}">{escape(p["name"][0].upper())}</text>')
 
 def card(p, d, i, x, y, t):
-    s = [f'<g transform="translate({x} {y})"><a href="https://github.com/{p["repo"]}">',
+    href = p.get("url") or f'https://github.com/{p["repo"]}'
+    header = p.get("header") or p.get("repo") or p["name"]
+    s = [f'<g transform="translate({x} {y})"><a href="{escape(href)}">',
          f'<rect width="{CARD_W}" height="{CARD_H}" rx="10" fill="{t["panel"]}" stroke="{t["cyan"]}" stroke-opacity=".35"/>',
          f'<path d="M0 30H{CARD_W}" stroke="{t["dim"]}" opacity=".25"/>',
-         f'<text x="18" y="19" font-size="10.5" fill="{t["muted"]}">• {escape(p["repo"])}</text>',
+         f'<text x="18" y="19" font-size="10.5" fill="{t["muted"]}">• {escape(header)}</text>',
          f'<circle cx="{CARD_W - 16}" cy="15" r="3.5" fill="{t["live"]}"><animate attributeName="opacity" values="1;.2;1" dur="2s" begin="{i * .3}s" repeatCount="indefinite"/></circle>',
          logo(p, t),
          f'<text x="68" y="63" font-size="16" font-weight="700" fill="{t["text"]}">{escape(p["name"])}<tspan fill="{t["cyan"]}">_</tspan></text>']
@@ -49,9 +53,14 @@ def card(p, d, i, x, y, t):
         s.append(f'<rect x="{tx:.0f}" y="115" width="{w:.0f}" height="18" rx="9" fill="{t["pill"]}"/><text x="{tx + w / 2:.0f}" y="127.5" text-anchor="middle" font-size="10" fill="{t["pilltext"]}">{escape(tag)}</text>')
         tx += w + 7
     pushed = (d.get("pushed_at") or "")[:10]
-    foot = f'★ {d["stars"]}   updated {pushed}' if pushed else "syncing..."
+    if pushed:
+        foot = f'★ {d["stars"]}   updated {pushed}'
+    elif p.get("status"):
+        foot = escape(p["status"])
+    else:
+        foot = "syncing..."
     s.append(f'<text x="68" y="153" font-size="11" fill="{t["muted"]}" xml:space="preserve">{foot}</text>')
-    langs = sorted((d.get("languages") or {}).items(), key=lambda kv: -kv[1])
+    langs = sorted((d.get("languages") or p.get("languages") or {}).items(), key=lambda kv: -kv[1])
     total = sum(v for _, v in langs)
     if total:
         cx, cy, r, start = CARD_W - 55, 99, 28, 0.0
